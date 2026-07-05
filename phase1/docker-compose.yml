@@ -1,0 +1,36 @@
+services:
+
+  nginx:
+    image: nginx
+    ports:
+      - 8080:80
+    volumes:
+      - ./system/nginx/nginx.conf:/etc/nginx/nginx.conf
+
+  backend1:
+    build: ./system/backend
+    ports:
+      - 6001:8000
+    env_file:
+      - ./system/backend/.env
+    environment:
+      - SERVER_NAME=1
+
+  backend2:
+    build: ./system/backend
+    ports:
+      - 6002:8000
+    env_file:
+      - ./system/backend/.env
+    environment:
+      - SERVER_NAME=2
+
+
+  backend3:
+    build: ./system/backend
+    ports:
+      - 6003:8000
+    env_file:
+      - ./system/backend/.env
+    environment:
+      - SERVER_NAME=3

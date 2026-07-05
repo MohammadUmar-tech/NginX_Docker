@@ -1,0 +1,53 @@
+services:
+
+  nginx:
+    image: nginx
+    ports:
+      - 8000:80
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+
+  gateway1:
+
+    build: ./backend/gateway
+    ports:
+      - 5000:7000
+    env_file:
+      - ./backend/gateway/.env
+    environment:
+      - GATEWAY_NAME=pehla gateway
+
+
+  gateway2:
+
+    build: ./backend/gateway
+    ports:
+      - 5001:7000
+    env_file:
+      - ./backend/gateway/.env
+    environment:
+      - GATEWAY_NAME=dusra gateway
+
+
+  auth-services:
+    build: ./backend/services/auth
+    ports:
+      - 6001:7001
+    env_file:
+      - ./backend/services/auth/.env
+
+
+  order-services:
+    build: ./backend/services/order
+    ports:
+      - 6002:7002
+    env_file:
+      - ./backend/services/order/.env
+
+
+  payment-services:
+    build: ./backend/services/payment
+    ports:
+      - 6003:7003
+    env_file:
+      - ./backend/services/payment/.env
